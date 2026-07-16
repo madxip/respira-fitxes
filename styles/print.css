@@ -1,0 +1,121 @@
+/* ==========================================================================
+   ESTILS D'IMPRESSIÓ — RESPIRA / Interreg Sudoe
+   ==========================================================================
+   Aquestes regles NO són arbitràries: cada valor està calculat i verificat
+   contra el Manual de Identidad Visual Interreg Sudoe 2021-2027 i confirmat
+   amb impressió real des de Chrome (veure historial del projecte):
+
+   - Marge de pàgina = 16,4mm als 4 costats.
+     Càlcul (secció 4.2 del manual): per a A4 (210mm d'amplada), l'amplada
+     del logotip Interreg+UE (sense el text "Co-funded by...") ha de ser
+     ¼ de l'amplada de pàgina = 52,5mm (coincideix amb el mínim oficial de
+     la secció 4.1). El marge = l'amplada resultant de l'emblema de la UE
+     dins d'aquesta mida ≈ 16,4mm, aplicat als 4 costats.
+
+   - Amplada del logotip complet (Interreg+UE+text+RESPIRA) = 52,3% de
+     l'àrea de contingut imprimible. Es fa servir percentatge (no mm)
+     perquè és més robust entre motors d'impressió — l'amplada absoluta
+     en mm es va provar sensible a diferències de renderitzat en algun
+     navegador no-Chromium.
+     Verificat: en imprimir des de Chrome real (Skia/PDF), el logotip surt
+     a 43,9% de l'amplada de pàgina amb un marge de 16,3mm — coincideix.
+
+   - El logotip queda directament contra les línies de marge (secció 4.2.3
+     del manual): cap padding addicional a dalt/esquerra de la capçalera.
+
+   - La capçalera i el peu es repeteixen a cada pàgina gràcies a l'
+     estructura <table class="doc"><thead>/<tfoot> a FitxaTemplate.tsx —
+     aquestes regles no toquen aquest mecanisme, només en defineixen l'
+     aspecte quan s'imprimeix.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 16.4mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .toolbar,
+  .row-controls,
+  .no-print {
+    display: none !important;
+  }
+
+  .sheet-wrap {
+    box-shadow: none;
+    margin: 0;
+    max-width: none;
+    padding: 0;
+  }
+
+  .doc-header {
+    padding: 0 0 8mm;
+  }
+
+  .brand-logo {
+    width: 52.3% !important;
+    max-width: 52.3% !important;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .doc-footer {
+    padding: 4mm 0 0;
+  }
+
+  .fillable {
+    background: transparent;
+    border-color: #d8dbe3;
+  }
+
+  table.data td .fillable {
+    border: 0;
+  }
+
+  /* Evita que els blocs quedin tallats entre pàgines al imprimir.
+     - h2.section / h3.subsection: break-after:avoid manté el títol sempre
+       unit a l'element que el segueix (primera taula del bloc), sense
+       forçar que TOTA la secció es mogui junta.
+     - [data-block]: cada bloc de taula (DataTable) no es talla pel mig.
+     - table.data: les taules de dades tampoc es parteixen internament. */
+  h2.section {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  h3.subsection {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  [data-block] {
+    break-inside: avoid;
+  }
+
+  table.data {
+    break-inside: avoid;
+  }
+
+  /* Camp de data: mostra el valor sense el widget del navegador */
+  .date-input {
+    background: transparent;
+    border-color: #d8dbe3;
+    max-width: 100%;
+  }
+
+  /* Imatges: el botó i els errors no surten, però les miniatures sí */
+  .image-cell {
+    padding: 2px 4px;
+  }
+  .image-thumb {
+    width: 56px;
+    height: 56px;
+  }
+}
