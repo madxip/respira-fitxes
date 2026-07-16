@@ -1,9 +1,11 @@
 import EditableField from './EditableField';
 import DateField from './DateField';
+import SelectField from './SelectField';
 import DataTable from './DataTable';
 import Checklist from './Checklist';
 import { StorageContext } from './StorageContext';
 import type { FitxaContent, Section } from '../content/types';
+
 
 interface FitxaTemplateProps {
   content: FitxaContent;
@@ -32,7 +34,9 @@ function renderSection(section: Section, key: number | string) {
       return (
         <div key={section.id}>
           <label className="field-label">{section.label}</label>
-          {section.variant === 'date' ? (
+          {section.options ? (
+            <SelectField options={section.options} storageKeySuffix={`field:${section.id}`} />
+          ) : section.variant === 'date' ? (
             <DateField storageKeySuffix={`field:${section.id}`} />
           ) : (
             <EditableField variant={section.variant} storageKeySuffix={`field:${section.id}`} />

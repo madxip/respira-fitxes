@@ -357,3 +357,25 @@ ul.checklist input[type='checkbox'] {
   cursor: pointer;
   padding: 0;
 }
+
+/* ---------- camp desplegable (select) ---------- */
+.select-input {
+  display: block;
+  width: 100%;
+  padding: 6px 28px 6px 8px;
+  background: var(--field-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23003399' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background-size: 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.select-input:focus {
+  border-color: var(--blue-deep);
+  background-color: #fff;
+}

@@ -23,6 +23,8 @@ export interface FieldSection {
   id: string;
   label: string;
   variant: FieldVariant;
+  /** Si s'especifica, el camp es renderitza com a desplegable (<select>) amb aquestes opcions */
+  options?: string[];
 }
 
 export interface TableColumn {

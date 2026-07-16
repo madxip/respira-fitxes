@@ -30,6 +30,16 @@ export const fitxa1: FitxaContent = {
       id: 'entitat-responsable',
       label: 'Entidad responsable / Entité responsable / Entidade responsável:',
       variant: 'line',
+      options: [
+        'B1  Pôle Metropolitain du Pays de Béarn',
+        'B2  Communauté de Communes Pyrénées Haut Garonnaises',
+        'B3  Diputación Provincial de Teruel. Área de cooperación Local. Oficina de Programas de la Unión Europea',
+        'B4  Agrupamento Europeu de Cooperaçao Territorial do Río Miño',
+        'B6  Universidad Pública de Navarra. Departamento de Ciencias Humanas y de la Educación',
+        'B7  Institut Català de Recerca en Patrimoni Cultural',
+        'B8  CIRDOC. Institut Occitan de Cultura',
+        'B9  Asociación Ibérica de Municipios Ribereños del Duero',
+      ],
     },
     {
       kind: 'field',
