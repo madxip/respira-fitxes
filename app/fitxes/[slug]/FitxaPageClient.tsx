@@ -340,12 +340,19 @@ export default function FitxaPageClient({ content }: { content: FitxaContent }) 
   }
 
   async function handleExportExcel() {
-    // Guarda primer per tenir les dades actualitzades
-    if (folderStatus === 'ready') {
-      const data = serializeFromLocalStorage(slug);
-      await fileStorage.saveJson(`${slug}.json`, data);
+    try {
+      // Guarda primer per tenir les dades actualitzades
+      if (folderStatus === 'ready') {
+        const data = serializeFromLocalStorage(slug);
+        await fileStorage.saveJson(`${slug}.json`, data);
+      }
+      await exportToExcel(content);
+    } catch (err) {
+      console.error('Error exportant Excel:', err);
+      alert(
+        `Error al exportar Excel / Erreur export Excel / Erro exportar Excel:\n\n${err instanceof Error ? err.message : String(err)}`
+      );
     }
-    await exportToExcel(content);
   }
 
   // ── Render ────────────────────────────────────────────────────────────────
