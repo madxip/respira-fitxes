@@ -81,66 +81,130 @@ function ClearModal({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: 
   );
 }
 
-// ── Banner carpeta ─────────────────────────────────────────────────────────
+// ── Modal bloquejant de selecció de carpeta ──────────────────────────────────
 
-function FolderBanner({
+function FolderModal({
   status,
-  folderName,
-  saveStatus,
-  lastSaved,
   onPickFolder,
   onRequestAuth,
 }: {
-  status: FolderStatus;
+  status: 'no-folder' | 'need-auth';
+  onPickFolder: () => void;
+  onRequestAuth: () => void;
+}) {
+  const isAuth = status === 'need-auth';
+
+  return (
+    <div
+      style={{
+        position: 'fixed', inset: 0, zIndex: 2000,
+        background: 'rgba(0,20,60,0.72)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: 24,
+        backdropFilter: 'blur(3px)',
+      }}
+    >
+      <div
+        role="dialog" aria-modal="true" aria-labelledby="folder-modal-title"
+        style={{
+          background: '#fff', borderRadius: 12, maxWidth: 520, width: '100%',
+          padding: '36px 32px 28px',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.35)',
+          border: '3px solid #003399',
+        }}
+      >
+        {/* Capçalera */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16, marginBottom: 20 }}>
+          <span style={{ fontSize: 40, lineHeight: 1, flexShrink: 0 }}>📁</span>
+          <div>
+            <h2 id="folder-modal-title"
+              style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#003399', lineHeight: 1.3 }}>
+              {isAuth
+                ? 'Re-autoritzar accés a la carpeta'
+                : 'Selecciona la carpeta de treball'}
+            </h2>
+            <p style={{ margin: '4px 0 0', fontSize: 12, color: '#666', fontStyle: 'italic' }}>
+              {isAuth
+                ? 'Re-autoriser le dossier · Re-autorizar la carpeta'
+                : 'Choisir le dossier de travail · Seleccionar carpeta de trabajo'}
+            </p>
+          </div>
+        </div>
+
+        {/* Cos del missatge */}
+        <div style={{
+          background: '#f0f4ff', border: '1px solid #c7d4f5',
+          borderRadius: 8, padding: '14px 16px', marginBottom: 24,
+          fontSize: 13.5, lineHeight: 1.7, color: '#1c1c3c',
+        }}>
+          {isAuth ? (
+            <>
+              <strong>El navegador necessita que re-autoritzis l&apos;accés</strong> a la carpeta
+              que vas seleccionar en una sessió anterior.<br />
+              Clica el botó per recuperar totes les dades guardades.
+            </>
+          ) : (
+            <>
+              <strong>Les dades s&apos;han de guardar en una carpeta del disc dur</strong>
+              {' '}(local o de xarxa compartida, p.ex. <code style={{ background: '#e0e7ff', borderRadius: 3, padding: '1px 5px' }}>Z:\ RESPIRA\ fitxes</code>).<br /><br />
+              Tria la carpeta on es desaran automàticament els fitxers JSON de cada fitxa
+              i les imatges adjuntes. Un cop triada, el formulari s&apos;obrirà.
+            </>
+          )}
+        </div>
+
+        {/* Botó principal */}
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <button
+            type="button"
+            onClick={isAuth ? onRequestAuth : onPickFolder}
+            style={{
+              padding: '13px 32px', fontSize: 15, fontWeight: 700,
+              background: '#003399', color: '#fff',
+              border: 'none', borderRadius: 8, cursor: 'pointer',
+              display: 'flex', alignItems: 'center', gap: 8,
+              boxShadow: '0 4px 16px rgba(0,51,153,0.3)',
+              transition: 'background 0.15s',
+            }}
+          >
+            {isAuth ? '🔓 Autoritzar accés' : '📁 Seleccionar carpeta'}
+          </button>
+        </div>
+
+        <p style={{ marginTop: 16, textAlign: 'center', fontSize: 11.5, color: '#999' }}>
+          ⚠ Requereix Chrome o Edge — File System Access API
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ── Banner mínim (només quan carpeta ja triada) ───────────────────────────────
+
+function FolderReadyBanner({
+  folderName, saveStatus, lastSaved, onPickFolder,
+}: {
   folderName: string | null;
   saveStatus: SaveStatus;
   lastSaved: string;
   onPickFolder: () => void;
-  onRequestAuth: () => void;
 }) {
-  if (status === 'loading') return null;
-
   const saveLabel =
     saveStatus === 'saving' ? '⏳ Guardant...' :
     saveStatus === 'saved'  ? `✓ Guardat ${lastSaved}` :
     saveStatus === 'error'  ? '⚠ Error en guardar' : '';
 
-  if (status === 'ready') {
-    return (
-      <div className="folder-banner folder-banner--ready no-print">
-        <span>📁 <strong>{folderName}</strong></span>
-        {saveLabel && <span className="folder-save-status">{saveLabel}</span>}
-        <button type="button" className="folder-change-btn" onClick={onPickFolder}>
-          Canviar carpeta
-        </button>
-      </div>
-    );
-  }
-
-  if (status === 'need-auth') {
-    return (
-      <div className="folder-banner folder-banner--warn no-print">
-        <span>🔒 Cal re-autoritzar la carpeta de treball</span>
-        <button type="button" className="folder-change-btn" onClick={onRequestAuth}>
-          Autoritzar / Autoriser / Autorizar
-        </button>
-      </div>
-    );
-  }
-
-  // no-folder
   return (
-    <div className="folder-banner folder-banner--warn no-print">
-      <span>
-        ⚠ Les dades es guarden localment al navegador.{' '}
-        <strong>Selecciona una carpeta</strong> per guardar-les al disc dur (o xarxa).
-      </span>
+    <div className="folder-banner folder-banner--ready no-print">
+      <span>📁 <strong>{folderName}</strong></span>
+      {saveLabel && <span className="folder-save-status">{saveLabel}</span>}
       <button type="button" className="folder-change-btn" onClick={onPickFolder}>
-        📁 Seleccionar carpeta / Choisir dossier / Escolher pasta
+        Canviar carpeta
       </button>
     </div>
   );
 }
+
 
 // ── Component principal ────────────────────────────────────────────────────
 
@@ -275,7 +339,8 @@ export default function FitxaPageClient({ content }: { content: FitxaContent }) 
 
   // ── Render ────────────────────────────────────────────────────────────────
 
-  if (!dataReady) {
+  // Mentre carrega: spinner
+  if (!dataReady || folderStatus === 'loading') {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '40vh', fontSize: 14, color: '#666' }}>
         ⏳ Carregant dades...
@@ -283,20 +348,30 @@ export default function FitxaPageClient({ content }: { content: FitxaContent }) 
     );
   }
 
+  // Fins que no hi ha carpeta: modal bloquejant (el formulari NO es renderitza)
+  if (folderStatus === 'no-folder' || folderStatus === 'need-auth') {
+    return (
+      <FolderModal
+        status={folderStatus}
+        onPickFolder={handlePickFolder}
+        onRequestAuth={handleRequestAuth}
+      />
+    );
+  }
+
+  // Carpeta triada: formulari complet
   return (
     <>
       {showClearModal && (
         <ClearModal onConfirm={handleConfirmClear} onCancel={() => setShowClearModal(false)} />
       )}
 
-      {/* Banner de carpeta */}
-      <FolderBanner
-        status={folderStatus}
+      {/* Banner verd amb nom de carpeta i estat de guardatge */}
+      <FolderReadyBanner
         folderName={folderName}
         saveStatus={saveStatus}
         lastSaved={lastSaved}
         onPickFolder={handlePickFolder}
-        onRequestAuth={handleRequestAuth}
       />
 
       {/* Barra d'eines */}
