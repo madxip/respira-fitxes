@@ -120,13 +120,13 @@ function FolderModal({
             <h2 id="folder-modal-title"
               style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#003399', lineHeight: 1.3 }}>
               {isAuth
-                ? 'Re-autoritzar accés a la carpeta'
-                : 'Selecciona la carpeta de treball'}
+                ? 'Re-autorizar acceso a la carpeta'
+                : 'Selecciona la carpeta de trabajo'}
             </h2>
             <p style={{ margin: '4px 0 0', fontSize: 12, color: '#666', fontStyle: 'italic' }}>
               {isAuth
-                ? 'Re-autoriser le dossier · Re-autorizar la carpeta'
-                : 'Choisir le dossier de travail · Seleccionar carpeta de trabajo'}
+                ? 'Re-autoriser le dossier · Re-autorizar a pasta'
+                : 'Choisir le dossier de travail · Selecionar a pasta de trabalho'}
             </p>
           </div>
         </div>
@@ -139,16 +139,24 @@ function FolderModal({
         }}>
           {isAuth ? (
             <>
-              <strong>El navegador necessita que re-autoritzis l&apos;accés</strong> a la carpeta
-              que vas seleccionar en una sessió anterior.<br />
-              Clica el botó per recuperar totes les dades guardades.
+              <strong>El navegador necesita que re-autorices el acceso</strong> a la carpeta
+              que seleccionaste en una sesión anterior.<br />
+              <em style={{ fontSize: 12.5, color: '#555' }}>
+                Le navigateur a besoin que vous re-autorisiez l&apos;accès au dossier sélectionné lors d&apos;une session précédente.<br />
+                O navegador precisa que re-autorize o acesso à pasta selecionada numa sessão anterior.
+              </em><br /><br />
+              Haz clic en el botón para recuperar todos los datos guardados.
             </>
           ) : (
             <>
-              <strong>Les dades s&apos;han de guardar en una carpeta del disc dur</strong>
-              {' '}(local o de xarxa compartida, p.ex. <code style={{ background: '#e0e7ff', borderRadius: 3, padding: '1px 5px' }}>Z:\ RESPIRA\ fitxes</code>).<br /><br />
-              Tria la carpeta on es desaran automàticament els fitxers JSON de cada fitxa
-              i les imatges adjuntes. Un cop triada, el formulari s&apos;obrirà.
+              <strong>Los datos deben guardarse en una carpeta del disco duro</strong>
+              {' '}(local o de red compartida, p.ej. <code style={{ background: '#e0e7ff', borderRadius: 3, padding: '1px 5px' }}>Z:\ RESPIRA\ fichas</code>).<br />
+              <em style={{ fontSize: 12.5, color: '#555' }}>
+                Les données doivent être enregistrées dans un dossier du disque dur (local ou réseau partagé).<br />
+                Os dados devem ser guardados numa pasta do disco rígido (local ou rede partilhada).
+              </em><br /><br />
+              Selecciona la carpeta donde se guardarán automáticamente los archivos de cada ficha y las imágenes adjuntas.
+              Una vez seleccionada, el formulario se abrirá.
             </>
           )}
         </div>
@@ -167,12 +175,12 @@ function FolderModal({
               transition: 'background 0.15s',
             }}
           >
-            {isAuth ? '🔓 Autoritzar accés' : '📁 Seleccionar carpeta'}
+            {isAuth ? '🔓 Re-autorizar / Re-autoriser / Re-autorizar' : '📁 Seleccionar carpeta / Choisir le dossier / Selecionar a pasta'}
           </button>
         </div>
 
         <p style={{ marginTop: 16, textAlign: 'center', fontSize: 11.5, color: '#999' }}>
-          ⚠ Requereix Chrome o Edge — File System Access API
+          ⚠ Requiere Chrome o Edge · Nécessite Chrome ou Edge · Requer Chrome ou Edge
         </p>
       </div>
     </div>
