@@ -13,6 +13,7 @@
 
 import * as XLSX from 'xlsx';
 import type { FitxaContent, Section } from '../content/types';
+import type { ImageEntry } from './fitxaSerializer';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -29,6 +30,17 @@ function rowCount(slug: string, tableId: string, fallback: number): number {
     if (!isNaN(n) && n > 0) return n;
   }
   return fallback;
+}
+
+function getImageNames(slug: string, tableId: string, rowIdx: number): string {
+  try {
+    const raw = localStorage.getItem(`${slug}:images:${tableId}:${rowIdx}`);
+    if (!raw) return '';
+    const entries: ImageEntry[] = JSON.parse(raw);
+    return entries.map(e => e.name).join(', ');
+  } catch {
+    return '';
+  }
 }
 
 /** Nom de fulla Excel: màxim 31 caràcters, sense : / \ ? * [ ] */
@@ -116,28 +128,33 @@ function buildSectionSheet(
           rows.push([t]);
         }
 
-        // Columnes visibles (excloem imageUpload)
+        // Columnes visibles + columna d'imatges si existeix
         const visibleCols = table.columns.filter(c => !c.imageUpload);
+        const hasImages = table.columns.some(c => c.imageUpload);
 
         // Fila de capçalera
-        rows.push([
+        const headerRow = [
           'Entidad responsable / Entité responsable / Entidade responsável',
           ...visibleCols.map(c =>
             c.header.secondary
               ? `${c.header.primary} / ${c.header.secondary}`
               : c.header.primary,
           ),
-        ]);
+        ];
+        if (hasImages) headerRow.push('Imágenes / Images / Imagens');
+        rows.push(headerRow);
 
         // Files de dades
         const nRows = rowCount(slug, table.id, table.initialRows);
         for (let r = 0; r < nRows; r++) {
-          rows.push([
+          const dataRow = [
             entitat,
             ...visibleCols.map(c =>
               lsGet(slug, `table:${table.id}:row${r}:${c.key}`),
             ),
-          ]);
+          ];
+          if (hasImages) dataRow.push(getImageNames(slug, table.id, r));
+          rows.push(dataRow);
         }
       }
     }

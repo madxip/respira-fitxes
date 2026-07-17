@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import FitxaTemplate from '../../../components/FitxaTemplate';
-import { exportToExcel } from '../../../utils/exportExcelFull';
+import { exportToExcel } from '../../../utils/exportExcel';
 import { fileStorage, FileSystemStorageService } from '../../../utils/fileSystemStorage';
 import {
   serializeFromLocalStorage,
