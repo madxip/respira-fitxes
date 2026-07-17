@@ -86,7 +86,7 @@ export default function DataTable({ id, columns, initialRows }: DataTableProps) 
               {columns.map((col) => (
                 <td key={col.key}>
                   {col.imageUpload ? (
-                    <ImageCell />
+                    <ImageCell tableId={id} rowIdx={rowIndex} />
                   ) : (
                     <EditableField
                       storageKeySuffix={`table:${id}:row${rowIndex}:${col.key}`}

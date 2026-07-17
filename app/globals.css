@@ -379,3 +379,51 @@ ul.checklist input[type='checkbox'] {
   border-color: var(--blue-deep);
   background-color: #fff;
 }
+
+/* ---------- banner de carpeta de treball ---------- */
+.folder-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.folder-banner--ready {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-bottom: 1px solid #a5d6a7;
+}
+.folder-banner--warn {
+  background: #fff8e1;
+  color: #7b5800;
+  border-bottom: 1px solid #ffe082;
+}
+.folder-save-status {
+  font-size: 11.5px;
+  opacity: 0.85;
+  margin-left: auto;
+}
+.folder-change-btn {
+  margin-left: auto;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.folder-change-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* avís "sense carpeta" dins la cel·la d'imatge */
+.image-no-folder-hint {
+  font-size: 10px;
+  color: #b45309;
+  opacity: 0.8;
+}

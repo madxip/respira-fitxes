@@ -14,3 +14,8 @@ export function useStorageKey(suffix: string): string {
   if (!slug) return '';
   return `${slug}:${suffix}`;
 }
+
+/** Retorna el slug de la fitxa activa (sense cap sufix). */
+export function useSlug(): string {
+  return useContext(StorageContext);
+}
