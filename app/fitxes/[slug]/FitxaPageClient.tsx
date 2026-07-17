@@ -155,8 +155,11 @@ function FolderModal({
                 Les données doivent être enregistrées dans un dossier du disque dur (local ou réseau partagé).<br />
                 Os dados devem ser guardados numa pasta do disco rígido (local ou rede partilhada).
               </em><br /><br />
-              Selecciona la carpeta donde se guardarán automáticamente los archivos de cada ficha y las imágenes adjuntas.
-              Una vez seleccionada, el formulario se abrirá.
+              Selecciona la carpeta donde se guardarán automáticamente los archivos de cada ficha y las imágenes adjuntas. Una vez seleccionada, el formulario se abrirá.<br />
+              <em style={{ fontSize: 12.5, color: '#555' }}>
+                Choisissez le dossier où seront enregistrés automatiquement les fichiers de chaque fiche et les images jointes. Une fois sélectionné, le formulaire s&apos;ouvrira.<br />
+                Selecione a pasta onde serão guardados automaticamente os ficheiros de cada ficha e as imagens anexadas. Depois de selecionada, o formulário abrirá.
+              </em>
             </>
           )}
         </div>
